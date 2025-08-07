@@ -64,7 +64,7 @@ function renderAllMoives(moviesList) {
                 <img src="${movie.image}" width="240" height="140">
               </div>
               <div class="movie-title">
-                <h2>${movie.name}</h2>
+                <h2>${formateMovieName(movie.name)}</h2>
               </div>
               <div class="movie-description">
                 <p>${movie.description}</p>
@@ -88,3 +88,13 @@ function renderAllMoives(moviesList) {
 }
 
 renderAllMoives(movies);
+
+function formateMovieName(moiveName) {
+  const movieNameWords = moiveName.split(" ");
+  const movieWordArray = movieNameWords.map((word) => {
+    const fchar = word.at(0).toUpperCase();
+    const restChar = word.substring(1).toLowerCase();
+    return fchar + restChar;
+  });
+  return movieWordArray.join(" ");
+}
